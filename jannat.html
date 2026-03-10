@@ -1,0 +1,163 @@
+Copy code
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Mohtarma ❤️</title>
+
+<style>
+body{
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+margin:0;
+padding:0;
+}
+
+h1{
+margin-top:50px;
+font-size:40px;
+color:red;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 10px red;}
+100%{text-shadow:0 0 30px pink;}
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:red;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:pink;
+}
+
+.section{
+display:none;
+margin-top:50px;
+font-size:22px;
+color:pink;
+animation:fade 2s;
+padding:0 20px;
+}
+
+@keyframes fade{
+0%{opacity:0;}
+100%{opacity:1;}
+}
+
+.heart,.rose,.star{
+position:fixed;
+top:-10px;
+font-size:25px;
+animation:fall 6s linear infinite;
+}
+
+.heart{color:red;}
+.rose{color:pink;}
+.star{color:yellow;}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+
+<script>
+let sectionIndex = 0;
+
+const messages = [
+"Mohtarma, aap meri zindagi ka sab se beautiful hissa ho ❤️ I Love You Jaan",
+"Har subah meri dua aap ki khushi ke liye hai 🌹 I Love You Jaan",
+"Aap ki muskaan meri duniya roshan karti hai ✨ I Love You Jaan",
+"Mohtarma, aap mere dil ki har dhadkan mein ho ❤️ I Love You Jaan",
+"Har pal main aapke bare mein sochta hoon 🌹 I Love You Jaan",
+"Aap meri har dua ka jawab ho ✨ I Love You Jaan",
+"Mohtarma, aapke bina meri zindagi adhoori hai ❤️ I Love You Jaan",
+"Aap meri khushi, meri mohabbat aur meri jaan ho 🌹 I Love You Jaan",
+"Main hamesha aapko protect karna chahta hoon ✨ I Love You Jaan",
+"Mohtarma, aapke saath har pal precious hai ❤️ I Love You Jaan",
+"Aap meri zindagi ka inspiration ho 🌹 I Love You Jaan",
+"Aap meri dreams ki real form ho ✨ I Love You Jaan",
+"Mohtarma, aapke bina main kuch bhi nahi ❤️ I Love You Jaan",
+"Main hamesha aapke saath rehna chahta hoon 🌹 I Love You Jaan",
+"Aap meri duniya aur meri har dua ho ✨ I Love You Jaan",
+"Mohtarma, aap meri har khushi ka reason ho ❤️ I Love You Jaan",
+"Main hamesha aapki muskaan dekhna chahta hoon 🌹 I Love You Jaan",
+"Aap meri life ka permanent part ho ✨ I Love You Jaan",
+"Mohtarma, aap mere liye sab kuch ho ❤️ I Love You Jaan",
+"Main hamesha aapko sirf khush dekhna chahta hoon 🌹 I Love You Jaan"
+];
+
+function showNextSection(){
+  if(sectionIndex < messages.length){
+    document.getElementById("section"+sectionIndex).style.display="block";
+    sectionIndex++;
+  } else {
+    alert("Mohtarma ❤️ I Love You Jaan ❤️");
+  }
+}
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+
+function createRose(){
+let rose=document.createElement("div");
+rose.className="rose";
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*100+"vw";
+document.body.appendChild(rose);
+setTimeout(()=>rose.remove(),6000);
+}
+
+function createStar(){
+let star=document.createElement("div");
+star.className="star";
+star.innerHTML="✨";
+star.style.left=Math.random()*100+"vw";
+document.body.appendChild(star);
+setTimeout(()=>star.remove(),6000);
+}
+
+setInterval(createHeart,300);
+setInterval(createRose,700);
+setInterval(createStar,900);
+
+</script>
+
+</head>
+
+<body>
+
+<h1>For My Mohtarma ❤️</h1>
+
+<button onclick="showNextSection()">Click Here Mohtarma</button>
+
+<div id="sections">
+<script>
+for(let i=0;i<messages.length;i++){
+  document.write('<div id="section'+i+'" class="section">'+messages[i]+'</div>');
+}
+</script>
+</div>
+
+</body>
+</html>
+
